@@ -1,0 +1,18 @@
+[project]
+name = "grant-underspend"
+version = "0.1.0"
+description = "ML Zoomcamp 2026 capstone: predicting which Innovate UK grants will be underspent"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter",
+    "matplotlib",
+    "openpyxl",
+    "seaborn",
+]
