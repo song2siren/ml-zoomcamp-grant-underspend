@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 2 / 16** (last updated 17/12/2026)
+**Self-assessed total so far: 4 / 16** (last updated 18/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -15,16 +15,21 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
   **Still to do:** explain who would use it and how, why 80% was chosen, and the limitations.
 
-- ⬜ EDA
-  - [x] 0 points: No EDA
+- ✅ EDA
+  - [ ] 0 points: No EDA
   - [ ] 1 point: Basic EDA (looking at min-max values, checking for missing values)
-  - [ ] 2 points: Extensive EDA (ranges of values, missing values, analysis of target variable, feature importance analysis)
+  - [x] 2 points: Extensive EDA (ranges of values, missing values, analysis of target variable, feature importance analysis)
     - For images: analysing the content of the images
     - For texts: frequent words, word clouds, etc
 
-  **Evidence:** –
+  **Evidence:** [`notebook.ipynb`](../notebook.ipynb):
+  - **Ranges and missing values:** section 2 checks column types, gaps and value ranges, counts the data problems and explains which rows were removed.
+  - **Target variable:** section 3 plots the share of each grant spent, examines grants with nothing spent and compares cut-offs before choosing 80%.
+  - **Feature analysis:** section 5.1 compares underspend rates by organisation type, funding type, region, role and sector. Section 5.2 does the same for grant size, share of costs covered, project length and number of partners.
+  - **Text:** section 5.3 shows the most frequent words in project descriptions, and those most and least linked to underspending.
+  - **Feature importance:** section 5.4 ranks the categories by mutual information and the numbers by correlation.
 
-  **Still to do:** notebook sections 2 to 5, including frequent words in the descriptions.
+  **Still to do:** summarise the main findings in the README.
 
 - ⬜ Model training
   - [x] 0 points: No model training
@@ -50,9 +55,9 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
   - [x] 0 points: Not possible to execute the notebook and the training script. Data is missing or it's not easily accessible
   - [ ] 1 point: It's possible to re-execute the notebook and the training script without errors. The dataset is committed in the project repository or there are clear instructions on how to download the data
 
-  **Evidence:** [`prepare_data.py`](../prepare_data.py) downloads and trims the data.
+  **Evidence:** the data is committed in [`data/`](../data), and [`prepare_data.py`](../prepare_data.py) rebuilds it from UKRI's original spreadsheet.
 
-  **Still to do:** commit the data, then run the notebook and `train.py` from a fresh clone.
+  **Still to do:** run the notebook and `train.py` from a fresh clone.
 
 - ⬜ Model deployment
   - [x] 0 points: Model is not deployed
