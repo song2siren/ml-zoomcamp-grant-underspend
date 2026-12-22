@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 7 / 16** (last updated 18/12/2026)
+**Self-assessed total so far: 7 / 16** (last updated 22/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -39,9 +39,9 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
   - [x] 3 points: Trained multiple models and tuned their parameters
     - For neural networks: same as previous, but also with tuning: adjusting learning rate, dropout rate, size of the inner layer, etc.
 
-  **Evidence:** [`notebook.ipynb`](../notebook.ipynb) section 6: logistic regression (6.2), decision tree (6.3), random forest (6.4) and XGBoost (6.5), each tuned on the validation set and compared in 6.6.
+  **Evidence:** [`notebook.ipynb`](../notebook.ipynb) section 6: logistic regression (6.2), decision tree (6.3), random forest (6.4), XGBoost (6.5) and a neural network (6.7), each tuned on the validation set. The neural network was tuned for learning rate, inner layer size, dropout and an extra inner layer. Section 7 tests the chosen random forest on the test set (AUC 0.739).
 
-  **Still to do:** neural network (6.7), then choose and test the final model (section 7).
+  **Still to do:** –
 
 - ⬜ Exporting notebook to script
   - [x] 0 points: No script for training a model
