@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 7 / 16** (last updated 22/12/2026)
+**Self-assessed total so far: 8 / 16** (last updated 29/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -43,13 +43,13 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
   **Still to do:** –
 
-- ⬜ Exporting notebook to script
-  - [x] 0 points: No script for training a model
-  - [ ] 1 point: The logic for training the model is exported to a separate script
+- ✅ Exporting notebook to script
+  - [ ] 0 points: No script for training a model
+  - [x] 1 point: The logic for training the model is exported to a separate script
 
-  **Evidence:** –
+   **Evidence:** [`train.py`](../train.py) repeats the notebook's cleaning, split and final model, then saves it to `model.bin`. Shared feature preparation is in [`features.py`](../features.py).
 
-  **Still to do:** `train.py`.
+  **Still to do:** –
 
 - ⬜ Reproducibility
   - [x] 0 points: Not possible to execute the notebook and the training script. Data is missing or it's not easily accessible
