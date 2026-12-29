@@ -34,3 +34,38 @@ pip install uv
 uv sync
 source .venv/bin/activate
 ```
+
+## Train the model
+
+`model.bin` is already in the repository, so this step is optional. To retrain it:
+
+```bash
+uv run python train.py
+```
+
+This repeats the cleaning, split and final model from `notebook.ipynb`, prints the test AUC (0.739) and saves the model to `model.bin`.
+
+## Run the web service
+
+```bash
+uv run python predict.py
+```
+
+The service runs on port 9696. In a second terminal, send it two example grants:
+
+```bash
+uv run python test.py
+```
+
+You can also open http://localhost:9696/docs to try it in the browser.
+
+![The web service responding to a request](docs/images/predict-docs.png)
+
+## Run with Docker
+
+```bash
+docker build -t grant-underspend .
+docker run -it --rm -p 9696:9696 grant-underspend
+```
+
+Then run `uv run python test.py` in a second terminal, as above.

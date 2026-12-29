@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 9 / 16** (last updated 29/12/2026)
+**Self-assessed total so far: 12 / 16** (last updated 29/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -47,7 +47,7 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
   - [ ] 0 points: No script for training a model
   - [x] 1 point: The logic for training the model is exported to a separate script
 
-   **Evidence:** [`train.py`](../train.py) repeats the notebook's cleaning, split and final model, then saves it to `model.bin`. Shared feature preparation is in [`features.py`](../features.py).
+  **Evidence:** [`train.py`](../train.py) repeats the notebook's cleaning, split and final model, then saves it to `model.bin`. Shared feature preparation is in [`features.py`](../features.py).
 
   **Still to do:** –
 
@@ -63,27 +63,27 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
   - [ ] 0 points: Model is not deployed
   - [x] 1 point: Model is deployed (with Flask, BentoML or a similar framework)
 
-  **Evidence:** [`predict.py`](../predict.py) serves the model with FastAPI, and [`test.py`](../test.py) sends it two example grants.
+  **Evidence:** [`predict.py`](../predict.py) serves the model with FastAPI, and [`test.py`](../test.py) sends it two example grants. [Screenshot of the service responding](images/predict-docs.png).
 
   **Still to do:** –
 
-- 🟨 Dependency and environment management
+- ✅ Dependency and environment management
   - [ ] 0 points: No dependency management
-  - [x] 1 point: Provided a file with dependencies (requirements.txt, pipfile, bentofile.yaml with dependencies, etc)
-  - [ ] 2 points: Provided a file with dependencies and used virtual environment. README says how to install the dependencies and how to activate the env
+  - [ ] 1 point: Provided a file with dependencies (requirements.txt, pipfile, bentofile.yaml with dependencies, etc)
+  - [x] 2 points: Provided a file with dependencies and used virtual environment. README says how to install the dependencies and how to activate the env
 
-  **Evidence:** [`pyproject.toml`](../pyproject.toml), [`uv.lock`](../uv.lock) and the README's [Set up the environment](../README.md#set-up-the-environment) section.
+  **Evidence:** [`pyproject.toml`](../pyproject.toml) and [`uv.lock`](../uv.lock), with the virtual environment set up and activated as described in the README's [Set up the environment](../README.md#set-up-the-environment) section.
 
-  **Still to do:** add the packages for the neural network and web service, then check the README steps from a fresh clone.
+  **Still to do:** –
 
-- ⬜ Containerization
-  - [x] 0 points: No containerization
+- ✅ Containerization
+  - [ ] 0 points: No containerization
   - [ ] 1 point: Dockerfile is provided or a tool that creates a docker image is used (e.g. BentoML)
-  - [ ] 2 points: The application is containerized and the README describes how to build a container and how to run it
+  - [x] 2 points: The application is containerized and the README describes how to build a container and how to run it
 
-  **Evidence:** –
+  **Evidence:** [`Dockerfile`](../Dockerfile), with build and run commands in the README's [Run with Docker](../README.md#run-with-docker) section.
 
-  **Still to do:** `Dockerfile`, with build and run commands in the README.
+  **Still to do:** –
 
 - ⬜ Cloud deployment (bonus)
   - [x] 0 points: No deployment to the cloud
