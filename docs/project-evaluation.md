@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 8 / 16** (last updated 29/12/2026)
+**Self-assessed total so far: 9 / 16** (last updated 29/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -59,13 +59,13 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
   **Still to do:** run the notebook and `train.py` from a fresh clone.
 
-- ⬜ Model deployment
-  - [x] 0 points: Model is not deployed
-  - [ ] 1 point: Model is deployed (with Flask, BentoML or a similar framework)
+- ✅ Model deployment
+  - [ ] 0 points: Model is not deployed
+  - [x] 1 point: Model is deployed (with Flask, BentoML or a similar framework)
 
-  **Evidence:** –
+  **Evidence:** [`predict.py`](../predict.py) serves the model with FastAPI, and [`test.py`](../test.py) sends it two example grants.
 
-  **Still to do:** web service.
+  **Still to do:** –
 
 - 🟨 Dependency and environment management
   - [ ] 0 points: No dependency management
