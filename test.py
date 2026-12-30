@@ -1,8 +1,10 @@
 """Send two example grants to the running web service."""
 
 import requests
+import sys
 
-url = "http://localhost:9696/predict"
+base_url = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:9696"
+url = f"{base_url}/predict"
 
 grants = {
     "Large company, partner in a collaborative project": {
