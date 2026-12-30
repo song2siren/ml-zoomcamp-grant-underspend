@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 12 / 16** (last updated 29/12/2026)
+**Self-assessed total so far: 14 / 16** (last updated 30/12/2026)
 
 - 🟨 Problem description
   - [ ] 0 points: Problem is not described
@@ -85,11 +85,11 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
   **Still to do:** –
 
-- ⬜ Cloud deployment (bonus)
-  - [x] 0 points: No deployment to the cloud
+- ✅ Cloud deployment (bonus)
+  - [ ] 0 points: No deployment to the cloud
   - [ ] 1 point: Docs describe clearly (with code) how to deploy the service to cloud or kubernetes cluster (local or remote)
-  - [ ] 2 points: There's code for deployment to cloud or kubernetes cluster (local or remote). There's a URL for testing - or video/screenshot of testing it
+  - [x] 2 points: There's code for deployment to cloud or kubernetes cluster (local or remote). There's a URL for testing - or video/screenshot of testing it
 
-  **Evidence:** –
+  **Evidence:** [`fly.toml`](../fly.toml) and the deployment steps in the README's [Deploy to the cloud](../README.md#deploy-to-the-cloud) section. Live service at https://graceful-frost-5685.fly.dev, with a [screenshot of it responding](images/fly-deployment.png).
 
-  **Still to do:** deploy the service, add the URL and a screenshot, and write up the steps.
+  **Still to do:** keep the service running until peer reviews close on 11 January.
