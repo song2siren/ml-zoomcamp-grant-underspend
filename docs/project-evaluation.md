@@ -4,7 +4,7 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 15 / 16** (last updated 30/12/2026)
+**Self-assessed total so far: 16 / 16** (last updated 30/12/2026)
 
 - ✅ Problem description
   - [ ] 0 points: Problem is not described
@@ -51,13 +51,13 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
   **Still to do:** –
 
-- ⬜ Reproducibility
-  - [x] 0 points: Not possible to execute the notebook and the training script. Data is missing or it's not easily accessible
-  - [ ] 1 point: It's possible to re-execute the notebook and the training script without errors. The dataset is committed in the project repository or there are clear instructions on how to download the data
+- ✅ Reproducibility
+  - [ ] 0 points: Not possible to execute the notebook and the training script. Data is missing or it's not easily accessible
+  - [x] 1 point: It's possible to re-execute the notebook and the training script without errors. The dataset is committed in the project repository or there are clear instructions on how to download the data
 
-  **Evidence:** the data is committed in [`data/`](../data), and [`prepare_data.py`](../prepare_data.py) rebuilds it from UKRI's original spreadsheet.
+  **Evidence:** the data is committed in [`data/`](../data), and [`prepare_data.py`](../prepare_data.py) rebuilds it from UKRI's original spreadsheet. The notebook and `train.py` both ran without errors from a fresh clone, following the README's setup steps (30/12/2026).
 
-  **Still to do:** run the notebook and `train.py` from a fresh clone.
+  **Still to do:** –
 
 - ✅ Model deployment
   - [ ] 0 points: Model is not deployed
