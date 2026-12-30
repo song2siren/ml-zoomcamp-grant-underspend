@@ -4,13 +4,54 @@ Capstone project for the DataTalksClub [Machine Learning Zoomcamp 2026](https://
 
 Estimates how likely an organisation is to underspend its Innovate UK grant, using what is known when the project starts.
 
-> **Work in progress.** Progress against the course criteria is tracked in [docs/project-evaluation.md](docs/project-evaluation.md).
+**Try it:** https://graceful-frost-5685.fly.dev/docs
+
+Progress against the course's evaluation criteria is tracked in [docs/project-evaluation.md](docs/project-evaluation.md).
 
 ## Problem description
 
-Innovate UK offers grants to organisations working on innovation projects. Some finish without claiming all of the grant they were offered. That money could have supported other work, and an organisation that budgeted for the full amount has a gap to fill.
+Innovate UK, the UK's innovation agency, offers grants to businesses, universities and other organisations working on research and development projects. Each organisation in a project is offered a grant towards its costs, and claims it as the work goes on.
 
-This project predicts whether an organisation will claim less than 80% of its grant, so that higher-risk grants can be looked at early.
+Some organisations finish without claiming all of the grant they were offered. That matters for:
+
+- **funders**, because unclaimed money could have supported other projects
+- **organisations**, because a budget built on the full grant leaves a gap to fill
+- **grant advisers**, who help organisations plan realistic budgets
+
+This project predicts whether an organisation will **claim less than 80% of its grant**, using only information available when the project starts: the type and size of organisation, the type of funding, the grant amount and costs, the project length, the number of partners, the sector and the region. The model returns a probability and compares it with the average, so that higher-risk grants can be checked on early.
+
+**Why 80%:** most grants are claimed almost in full, and the share claimed tails off gradually with no natural break. 80% ignores small shortfalls and still leaves about 4,600 underspent grants to learn from (13% of the total).
+
+**Limitations**
+
+- It estimates risk; it doesn't predict what will happen to a particular grant. Most grants it rates as high risk are still claimed in full.
+- The data records grant claimed, which can't be more than the grant offered, so overspending can't be seen.
+- The data doesn't say why a grant was underspent.
+- 955 grants with nothing claimed at all were left out, because the data doesn't show whether they were never claimed or simply not recorded.
+
+## Key findings
+
+From the exploration in [`notebook.ipynb`](notebook.ipynb):
+
+- **The type of organisation matters most.** Large organisations underspent 30% of the time, against 8% for micro and small firms, and the gap holds within the same type of funding.
+- **Knowledge Transfer Partnerships underspend often** (25%).
+- **Partners underspend more often than lead organisations**, and organisations working alone least often.
+- **The share of costs covered by the grant mostly repeats the type of organisation**, because Innovate UK sets it largely by organisation size.
+- **Project descriptions add little.** Some themes stand out, such as maritime projects (21% underspent), but adding the words didn't improve the models.
+
+## Model
+
+Five models were trained and tuned on a validation set, splitting the data by project so that partners in the same project never appear in both training and testing.
+
+| Model | Validation AUC |
+|---|---|
+| Logistic regression | 0.706 |
+| Decision tree | 0.715 |
+| Neural network (PyTorch) | 0.723 |
+| XGBoost | 0.733 |
+| **Random forest** | **0.737** |
+
+The random forest was chosen and scored **0.739 on the test set**. The 20% of test grants it rated riskiest contained about half of all underspends: 29% of them were underspent, against 3.5% of the lowest-risk 20%.
 
 ## Dataset
 
