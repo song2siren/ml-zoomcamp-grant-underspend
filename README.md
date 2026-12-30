@@ -69,3 +69,48 @@ docker run -it --rm -p 9696:9696 grant-underspend
 ```
 
 Then run `uv run python test.py` in a second terminal, as above.
+
+## Deploy to the cloud
+
+The service runs on [Fly.io](https://fly.io), which builds the image from the `Dockerfile` and runs it on a small machine in London. The settings are in [`fly.toml`](fly.toml). The machine stops when idle, so the first request after a quiet spell can take a few seconds.
+
+**Live service:** https://graceful-frost-5685.fly.dev (try it at [`/docs`](https://graceful-frost-5685.fly.dev/docs))
+
+Test it with the same script, passing the address:
+
+```bash
+uv run python test.py https://graceful-frost-5685.fly.dev
+```
+
+![Testing the deployed service through its /docs page](docs/images/fly-deployment.png)
+
+### Deploy your own copy
+
+1. Install the Fly.io command-line tool and sign up or log in:
+
+   ```bash
+   curl -L https://fly.io/install.sh | sh
+   export PATH="$HOME/.fly/bin:$PATH"
+   fly auth login
+   ```
+
+2. Create an app from `fly.toml`, with a new name and one machine:
+
+   ```bash
+   fly launch --copy-config --generate-name --ha=false --no-deploy
+   ```
+
+3. Build and deploy it:
+
+   ```bash
+   fly deploy --ha=false
+   ```
+
+   The output ends with the app's address.
+
+4. When you've finished, delete the app so there are no further charges:
+
+   ```bash
+   fly apps destroy <app-name>
+   ```
+   
