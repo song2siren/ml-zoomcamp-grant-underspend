@@ -4,16 +4,16 @@ Reference: the [evaluation criteria](https://github.com/DataTalksClub/machine-le
 
 Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
 
-**Self-assessed total so far: 14 / 16** (last updated 30/12/2026)
+**Self-assessed total so far: 15 / 16** (last updated 30/12/2026)
 
-- 🟨 Problem description
+- ✅ Problem description
   - [ ] 0 points: Problem is not described
-  - [x] 1 point: Problem is described in README briefly without much details
-  - [ ] 2 points: Problem is described in README with enough context, so it's clear what the problem is and how the solution will be used
+  - [ ] 1 point: Problem is described in README briefly without much details
+  - [x] 2 points: Problem is described in README with enough context, so it's clear what the problem is and how the solution will be used
 
-  **Evidence:** first draft in the README's [Problem description](../README.md#problem-description).
+  **Evidence:** the README's [Problem description](../README.md#problem-description) explains the problem, who would use the model and how, why 80% was chosen, and the limitations. [Key findings](../README.md#key-findings) and [Model](../README.md#model) summarise the results.
 
-  **Still to do:** explain who would use it and how, why 80% was chosen, and the limitations.
+  **Still to do:** –
 
 - ✅ EDA
   - [ ] 0 points: No EDA
@@ -29,7 +29,7 @@ Key: ✅ criterion fully met · 🟨 partly met · ⬜ not started
   - **Text:** section 5.3 shows the most frequent words in project descriptions, and those most and least linked to underspending.
   - **Feature importance:** section 5.4 ranks the categories by mutual information and the numbers by correlation.
 
-  **Still to do:** summarise the main findings in the README.
+  **Still to do:** –
 
 - ✅ Model training
   - [ ] 0 points: No model training
