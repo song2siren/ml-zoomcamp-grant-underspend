@@ -4,7 +4,7 @@ Capstone project for the DataTalksClub [Machine Learning Zoomcamp 2026](https://
 
 Estimates how likely an organisation is to underspend its Innovate UK grant, using what is known when the project starts.
 
-**Try it:** https://graceful-frost-5685.fly.dev/docs
+**Try it:** [web app](https://grant-underspend.streamlit.app) · [API documentation](https://graceful-frost-5685.fly.dev/docs)
 
 Progress against the course's evaluation criteria is tracked in [docs/project-evaluation.md](docs/project-evaluation.md).
 
@@ -154,4 +154,17 @@ uv run python test.py https://graceful-frost-5685.fly.dev
    ```bash
    fly apps destroy <app-name>
    ```
-   
+
+## Web app
+
+A simple web app lets anyone try the model without writing code: https://grant-underspend.streamlit.app
+
+![The web app showing a result](docs/images/web-app.png)
+
+It sends each request to the deployed service on Fly.io, and shows the chance of underspending, how that compares with the average, and which findings from the exploration apply. The code is in [`app/app.py`](app/app.py), and it runs on [Streamlit Community Cloud](https://streamlit.io/cloud).
+
+To run it locally:
+
+```bash
+uv run --with streamlit streamlit run app/app.py
+```   
