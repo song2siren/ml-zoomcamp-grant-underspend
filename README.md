@@ -168,3 +168,9 @@ To run it locally:
 ```bash
 uv run --with streamlit streamlit run app/app.py
 ```   
+
+## Acknowledgements
+
+Data: UK Research and Innovation, [Innovate UK funded projects](https://www.ukri.org/publications/innovate-uk-funded-projects-since-2004/), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Thanks to [DataTalksClub](https://github.com/DataTalksClub) and Alexey Grigorev for the Machine Learning Zoomcamp.
